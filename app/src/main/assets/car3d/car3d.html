@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
+</style>
+<script type="module" src="model-viewer.min.js"></script>
+</head><body>
+<model-viewer id="mv" src="peugeot_pars.glb" camera-controls touch-action="pan-y"
+  disable-zoom interaction-prompt="none" camera-orbit="215deg 78deg 105%" field-of-view="26deg"
+  shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral"></model-viewer>
+<script>
+var pending=[0,0], ready=false, mats={};
+var mv=document.getElementById('mv');
+function apply(){
+  if(!ready) return;
+  [['tail_L',pending[0]],['tail_R',pending[1]]].forEach(function(p){
+    var m=mats[p[0]]; if(!m) return; var g=Math.max(0,Math.min(1,p[1]));
+    m.setEmissiveFactor([g,g*0.55,g*0.55]);
+    if(m.emissiveStrength!==undefined) m.setEmissiveStrength(1+g*5);
+  });
+}
+mv.addEventListener('load',function(){
+  mv.model.materials.forEach(function(m){mats[m.name]=m;});
+  ready=true; apply();
+  if(window.Android&&Android.onReady) Android.onReady();
+});
+window.setGlow=function(l,r){pending=[l,r];apply();};
+</script>
+</body></html>

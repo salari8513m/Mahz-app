@@ -95,7 +95,7 @@ fun VehicleStage(
 
     val tokens = LocalCockpitTokens.current
     val vehicleStageTag = if (vehicleType == VehicleType.CAR) {
-        "نمای عقب ${carModel.labelFa}"
+        if (carModel.has3DModel) "نمای سه‌بعدی ${carModel.labelFa}" else "نمای عقب ${carModel.labelFa}"
     } else {
         "نمای عقب موتور"
     }
@@ -156,7 +156,13 @@ fun VehicleStage(
                         }
                     )
             ) {
-                if (vehicleType == VehicleType.CAR) {
+                if (vehicleType == VehicleType.CAR && carModel.has3DModel) {
+                    Car3DStage(
+                        ch0Glow = ch0Glow,
+                        ch1Glow = ch1Glow,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else if (vehicleType == VehicleType.CAR) {
                     RealisticCarRearCanvas(
                         carModel = carModel,
                         ch0Glow = ch0Glow,
